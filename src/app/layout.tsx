@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/v2/SiteFooter";
+import { SiteNav } from "@/components/v2/SiteNav";
 import { ContactProvider } from "@/components/ContactModal";
 import { getSiteUrl } from "@/lib/site-url";
 
-const inter = Inter({
-  variable: "--font-inter",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
+
+// Runs before the first paint so the saved theme and motion choice apply
+// without a flash. Dark is the default.
+const preferences = `try{var d=document.documentElement;var t=localStorage.getItem("theme");d.dataset.theme=t==="light"?"light":"dark";var m=localStorage.getItem("motion");d.dataset.motion=m==="paused"?"paused":"running";}catch(e){}`;
 
 const description =
   "Product designer based in Bangladesh, working worldwide. I turn messy problems into simple and user friendly products.";
@@ -36,7 +41,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${interTight.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preferences }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -45,11 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ContactProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          <SiteNav />
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
         </ContactProvider>
       </body>
     </html>

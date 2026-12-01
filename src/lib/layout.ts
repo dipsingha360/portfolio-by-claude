@@ -1,11 +1,10 @@
-// Shared page layout, taken from the Figma hero.
+// Shared page layout for portfolio v2 (design canvas "Version 2").
 //
-// Every full-width band (hero, Home sections, footer) uses the same side
-// padding (24px on mobile, 132px from lg = Figma `layout/page-gutter-lg`)
-// and the same centered content column, so their left and right edges line up.
+// Every band uses the same side padding and the same centred 1120px column,
+// so text and cards line up from the header down to the footer.
 
-/** Side padding of a band: 24px on mobile, 132px from 1024px up. */
-export const bandPadding = "px-6 lg:px-gutter-lg";
+/** Side padding of a band: 20px on phones, 48px on tablets, 64px on desktop. */
+export const bandPadding = "px-5 md:px-12 lg:px-16";
 
-/** Centered content column (1184px max) inside a band. */
-export const container = "mx-auto w-full max-w-[1184px]";
+/** Centred content column (1120px max) inside a band. */
+export const container = "mx-auto w-full max-w-[1120px]";
