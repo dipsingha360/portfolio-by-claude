@@ -7,11 +7,11 @@ import { Badge, Band, MetaItem, ProcessStep, StatCard, TwoColumn } from "@/compo
 import { ProjectCard } from "@/components/Cards";
 import { ReviewCard } from "@/components/Reviews";
 import { SectionHeading } from "@/components/SectionHeading";
-import { caseStudy as c } from "@/lib/case-study";
+import { getCaseStudy } from "@/lib/case-study";
 import { primaryDetail, projects } from "@/lib/data";
 
-// The Figma prototype designs one project detail (OneIELTS) and every project
-// card links to it, so each project slug renders that template.
+// One designed case-study template. Projects with their own written case study
+// (src/lib/case-study.ts) show it; the others show the OneIELTS story for now.
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -19,18 +19,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   if (!projects.some((p) => p.slug === slug)) return {};
+  const { study: c, own } = getCaseStudy(slug);
   return {
     title: c.title,
     description: c.lead,
-    alternates: { canonical: `/projects/${primaryDetail.project}` },
+    alternates: { canonical: `/projects/${own ? slug : primaryDetail.project}` },
   };
 }
 
 export default async function ProjectDetailPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
   if (!projects.some((p) => p.slug === slug)) notFound();
+  const { study: c } = getCaseStudy(slug);
 
-  const more = projects.filter((p) => p.slug === "onepte" || p.slug === "calldoc");
+  const more = projects.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
     <>
@@ -79,7 +81,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
       </Band>
 
       {/* 01 The challenge */}
-      <Band>
+      <Band className="flex flex-col gap-12">
         <TwoColumn caption={c.challenge.caption} title={c.challenge.title}>
           {c.challenge.paragraphs.map((p) => (
             <p key={p} className="text-body text-text-secondary">
@@ -91,6 +93,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <p className="text-body text-text-secondary">{c.challenge.goal}</p>
           </div>
         </TwoColumn>
+        {c.challenge.figure && <CaseFigure {...c.challenge.figure} />}
       </Band>
 
       {/* 02 My role */}
@@ -108,7 +111,11 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
       {/* Process */}
       <Band tone="surface" className="flex flex-col gap-12">
         <SectionHeading wide title={c.process.title} intro={c.process.intro} />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div
+          className={`grid gap-6 md:grid-cols-2 ${
+            c.process.steps.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "xl:grid-cols-4"
+          }`}
+        >
           {c.process.steps.map((s) => (
             <ProcessStep key={s.number} {...s} />
           ))}
@@ -120,11 +127,21 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         <TwoColumn caption={c.insights.caption} title={c.insights.title}>
           <p className="text-body text-text-secondary">{c.insights.text}</p>
         </TwoColumn>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div
+          className={`grid gap-6 ${
+            c.insights.cards.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"
+          }`}
+        >
           {c.insights.cards.map((i) => (
             <ProcessStep key={i.number} {...i} />
           ))}
         </div>
+        {c.insights.statement && (
+          <div className="flex flex-col gap-2 border-l-[3px] border-text-primary bg-surface p-6 md:p-8">
+            <p className="text-label">{c.insights.statement.title}</p>
+            <p className="text-lead">{c.insights.statement.text}</p>
+          </div>
+        )}
       </Band>
 
       {/* 04 Key design decisions */}
@@ -135,7 +152,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <div className="relative h-[244px] w-full shrink-0 overflow-hidden md:h-[400px] lg:w-[560px]">
               <Image
                 src={d.image}
-                alt=""
+                alt={d.alt ?? ""}
                 fill
                 sizes="(min-width: 768px) 560px, 100vw"
                 className="object-cover"
@@ -158,14 +175,23 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <StatCard key={s.label} {...s} />
           ))}
         </div>
-        <ReviewCard
-          className="max-w-[784px]"
-          text={c.results.quote}
-          name={c.results.quoteName}
-          role={c.results.quoteRole}
-          avatar={null}
-          initials={c.results.quoteInitials}
-        />
+        {c.results.figure && <CaseFigure {...c.results.figure} />}
+        {c.results.note && (
+          <div className="flex w-full flex-col gap-2 border border-surface-subtle bg-surface p-6">
+            <p className="text-label">{c.results.note.title}</p>
+            <p className="text-body text-text-secondary">{c.results.note.text}</p>
+          </div>
+        )}
+        {c.results.quote && (
+          <ReviewCard
+            className="max-w-[784px]"
+            text={c.results.quote}
+            name={c.results.quoteName ?? ""}
+            role={c.results.quoteRole ?? ""}
+            avatar={null}
+            initials={c.results.quoteInitials ?? ""}
+          />
+        )}
       </Band>
 
       {/* 05 Looking back */}
@@ -192,7 +218,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <div key={p.slug} className="lg:w-[376px]">
               <ProjectCard
                 slug={p.slug}
-                title={p.title.split(" ")[0]}
+                title={p.title.split(/[: ]/)[0]}
                 tags={p.tags}
                 image={p.image}
               />
@@ -204,5 +230,34 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         </Button>
       </Band>
     </>
+  );
+}
+
+/** A full-width evidence image (analytics, heatmaps) with a short caption. */
+function CaseFigure({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}) {
+  return (
+    <figure className="flex w-full flex-col gap-3">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(min-width: 1176px) 1176px, 100vw"
+        className="h-auto w-full border border-surface-subtle"
+      />
+      {caption && <figcaption className="text-caption text-text-secondary">{caption}</figcaption>}
+    </figure>
   );
 }

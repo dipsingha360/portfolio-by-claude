@@ -44,17 +44,17 @@ export const projects: {
   categories: Exclude<ProjectFilter, "All">[];
 }[] = [
   {
+    slug: "onepte",
+    title: "OnePTE: Data-Driven Home Redesign",
+    tags: "UX Audit · Mobile App · 400k+ Users",
+    image: "/images/projects/onepte/card.jpg",
+    categories: ["Product Design"],
+  },
+  {
     slug: "oneielts",
     title: "OneIELTS Web & Mobile Application",
     tags: "Design System · Web & Mobile App",
     image: "/images/home/project-designora.png",
-    categories: ["Design Systems", "Product Design"],
-  },
-  {
-    slug: "onepte",
-    title: "OnePTE Web & Mobile Application",
-    tags: "Design System · Web & Mobile App",
-    image: "/images/home/project-beanfox.png",
     categories: ["Design Systems", "Product Design"],
   },
   {
