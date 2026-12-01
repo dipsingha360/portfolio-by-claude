@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/Button";
+import { Button, buttonClasses } from "@/components/Button";
 import { Badge, Band, MetaItem, ProcessStep, StatCard, TwoColumn } from "@/components/CaseStudy";
 import { ProjectCard } from "@/components/Cards";
 import { ReviewCard } from "@/components/Reviews";
@@ -55,9 +55,21 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             <MetaItem key={m.label} {...m} />
           ))}
         </dl>
-        <Button href="#at-a-glance" className="w-full md:w-fit">
-          See full case study &nbsp;↗
-        </Button>
+        {c.fullCaseStudyUrl ? (
+          <a
+            href={c.fullCaseStudyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="See full case study on Behance (opens in a new tab)"
+            className={buttonClasses("primary", false, "w-full md:w-fit")}
+          >
+            See full case study &nbsp;↗
+          </a>
+        ) : (
+          <Button href="#at-a-glance" className="w-full md:w-fit">
+            See full case study &nbsp;↗
+          </Button>
+        )}
         <div className="relative h-[186px] w-full overflow-hidden md:h-[640px]">
           <Image
             src={c.hero}

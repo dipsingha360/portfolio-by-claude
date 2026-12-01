@@ -10,6 +10,8 @@ export type CaseStudy = {
   lead: string;
   meta: { label: string; value: string }[];
   hero: string;
+  /** Full case study hosted elsewhere (e.g. Behance). The hero button opens it in a new tab. */
+  fullCaseStudyUrl?: string;
   glance: { value: string; label: string }[];
   challenge: {
     caption: string;
@@ -209,6 +211,7 @@ const onepte: CaseStudy = {
     { label: "Tools", value: "Figma, Google Analytics, Google Play Console, Microsoft Clarity" },
   ],
   hero: "/images/projects/onepte/hero.jpg",
+  fullCaseStudyUrl: "https://www.behance.net/gallery/259036857/A-Real-EdTech-Redesign-Case-Study-OnePTE",
   glance: [
     { value: "400k+", label: "Real users on the OnePTE app" },
     { value: "59% → 20%", label: "Drop-off from Home to practice" },
