@@ -4,6 +4,8 @@ import "./globals.css";
 import { SiteFooter } from "@/components/v2/SiteFooter";
 import { SiteNav } from "@/components/v2/SiteNav";
 import { ContactProvider } from "@/components/ContactModal";
+import { Reveal } from "@/components/v2/Reveal";
+import { site } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site-url";
 
 const interTight = Inter_Tight({
@@ -39,6 +41,32 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Tells search engines who the site belongs to.
+function structuredData() {
+  const url = getSiteUrl().toString();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${url}#person`,
+        name: site.name,
+        jobTitle: "Lead Product Designer",
+        worksFor: { "@type": "Organization", name: "LiiLab" },
+        url,
+        sameAs: site.socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${url}#website`,
+        name: site.name,
+        url,
+        publisher: { "@id": `${url}#person` },
+      },
+    ],
+  };
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -49,6 +77,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: preferences }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col">
         <a
@@ -64,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <SiteFooter />
         </ContactProvider>
+        <Reveal />
       </body>
     </html>
   );
