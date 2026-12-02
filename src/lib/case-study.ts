@@ -1,6 +1,7 @@
 // Case-study content. OneIELTS is from the Figma "Project detail (OneIELTS)"
 // frame; OnePTE is from Dip's OnePTE case study file ("Case study v2");
-// Steady is from the Fintech file ("Steady · Case study v2").
+// Steady is from the Fintech file ("Steady · Case study v2"); the OneIELTS
+// pricing page is from the OneIELTS file ("OneIELTS Pricing Page / Case Study").
 // Text in [square brackets] is placeholder copy in the design, kept as-is.
 
 type Figure = { src: string; alt: string; width: number; height: number; caption?: string };
@@ -40,6 +41,8 @@ export type CaseStudy = {
   decisions: {
     caption: string;
     items: { number: string; title: string; text: string; image: string; alt?: string }[];
+    /** Full-width images after the decisions (mobile screens, before and after). */
+    figures?: Figure[];
   };
   results: {
     title: string;
@@ -368,6 +371,154 @@ const onepte: CaseStudy = {
   },
 };
 
+const oneieltsPricing: CaseStudy = {
+  eyebrow: "Case study  ·  Ed-tech  ·  Pricing and checkout  ·  Responsive web",
+  title: "OneIELTS: a pricing page redesign",
+  lead: "Making the VIP pricing page easier to read and easier to trust. The VIP plan is sold from this page. The old version was hard to read and gave little reason to trust it, so I redesigned the page, its checkout and the mobile layout.",
+  meta: [
+    { label: "Role", value: "Lead UI/UX Designer" },
+    { label: "Product", value: "OneIELTS (Web)" },
+    { label: "Scope", value: "Pricing page, checkout, mobile, components" },
+    { label: "Year", value: "2026" },
+    { label: "Tool", value: "Figma" },
+  ],
+  hero: "/images/projects/oneielts-pricing/hero.jpg",
+  glance: [
+    { value: "4", label: "Key changes to the pricing page" },
+    { value: "3", label: "Plans, each with its own feature list" },
+    { value: "#1", label: "Buy Plan is the most clicked spot on the live page" },
+  ],
+  challenge: {
+    caption: "01  ·  The problem",
+    title: "The old page made learners work too hard.",
+    paragraphs: [
+      "OneIELTS sells its VIP plan from the pricing page. Learners had to do the math to compare plans: prices were shown per month, not what they actually pay, and one shared benefit list made every plan look the same.",
+      "There was also little reason to trust the page. It had no rating, no reviews and no payment methods, and it ended with no way back to a plan.",
+    ],
+    goalTitle: "The goal",
+    goal: "Help learners pick a plan without doing the math, and give them reasons to trust it before they pay.",
+  },
+  role: {
+    caption: "02  ·  My role",
+    title: "Lead UI/UX designer, from audit to live heatmaps.",
+    text: "I audited the old page, explored layouts, designed the new desktop and mobile pages, the checkout and the components behind them, then checked how learners use the live page with click heatmaps.",
+    badges: [
+      "UX audit",
+      "Layout exploration",
+      "UI design",
+      "Pricing and checkout",
+      "Responsive web",
+      "Components",
+      "Heatmap analysis",
+    ],
+  },
+  process: {
+    title: "How I approached it",
+    intro: "A short project focused on one page that sells the product, so every step aimed at a clearer decision.",
+    steps: [
+      { number: "01", title: "Audit", description: "Reviewed the old pricing page and its checkout as a new learner." },
+      { number: "02", title: "Define", description: "Named four problems: prices, sameness, trust and the missing ending." },
+      { number: "03", title: "Explore", description: "Tried two layouts for plan features before choosing one." },
+      { number: "04", title: "Design", description: "Desktop, mobile and checkout, built from shared components." },
+      { number: "05", title: "Measure", description: "Read Microsoft Clarity click heatmaps of the live page." },
+    ],
+  },
+  insights: {
+    caption: "03  ·  Key insights",
+    title: "Four problems on one page.",
+    text: "Each problem became a change in the redesign.",
+    cards: [
+      { number: "01", title: "Confusing prices", description: "Shown per month, not what you actually pay." },
+      { number: "02", title: "Plans looked the same", description: "One shared benefit list for every plan." },
+      { number: "03", title: "Little trust", description: "No rating, no reviews, no payment methods." },
+      { number: "04", title: "No closing step", description: "The page ended with no way back to a plan." },
+    ],
+    statement: {
+      title: "The goal",
+      text: "Help learners pick a plan without doing the math.",
+    },
+  },
+  decisions: {
+    caption: "04  ·  What changed",
+    items: [
+      {
+        number: "Change 1",
+        title: "Proof at the top",
+        text: "The rating and reviewer faces now sit above the headline, so learners see that 380+ people rated OneIELTS 4.6 before they read a single price.",
+        image: "/images/projects/oneielts-pricing/decision-1.jpg",
+        alt: "Before and after of the page header: a long benefit list, then a rating with reviewer faces above the headline.",
+      },
+      {
+        number: "Change 2",
+        title: "Show the real price",
+        text: "The total price is the biggest number, with the saving next to it. Each plan says how it is billed, and the Most Popular plan stands out with a clear Buy Plan button.",
+        image: "/images/projects/oneielts-pricing/decision-2.jpg",
+        alt: "Before and after of the plan cards: per-month prices, then the total price with the saving next to it.",
+      },
+      {
+        number: "Change 3",
+        title: "Features in each plan",
+        text: "I tried two layouts: one shared benefit list, or features inside each card. Putting the features in each plan shows what is different between them, so the plans no longer look the same.",
+        image: "/images/projects/oneielts-pricing/decision-3.jpg",
+        alt: "Option A with one shared benefit list, and option B with features inside each plan card.",
+      },
+      {
+        number: "Change 4",
+        title: "Real instructors behind every test",
+        text: "Expert profiles with experience and stats, plus student videos, show new users that real people check their tests. Payment methods sit right above them.",
+        image: "/images/projects/oneielts-pricing/decision-4.jpg",
+        alt: "Before and after of the experts section: simple photos, then profiles with stats, payment methods and student videos.",
+      },
+    ],
+    figures: [
+      {
+        src: "/images/projects/oneielts-pricing/mobile.jpg",
+        alt: "Three mobile screens: the first screen with the recommended plan, IELTS experts, and proof with the next step.",
+        width: 2000,
+        height: 1500,
+        caption: "On mobile, the Most Popular plan shows first, so it is visible without scrolling",
+      },
+      {
+        src: "/images/projects/oneielts-pricing/before-after.jpg",
+        alt: "The old and new pricing pages side by side, full length.",
+        width: 1600,
+        height: 2850,
+        caption: "Before and after, side by side",
+      },
+    ],
+  },
+  results: {
+    title: "The impact",
+    intro: "A click heatmap of the live pricing page on desktop, from Microsoft Clarity, shows where learners click. Buy Plan is the hottest spot, most clicks land on the first plan and then the best value plan, and clicks drop sharply below the plans, so the first screen carries the page. The FAQ still gets clicks, so it stays.",
+    stats: [],
+    figure: {
+      src: "/images/projects/oneielts-pricing/impact.jpg",
+      alt: "Click heatmap of the live pricing page with the hottest spots on the Buy Plan buttons, next to four findings: Buy Plan is the hottest spot, first plan leads and best value follows, the decision happens up top, and the FAQ still gets clicks.",
+      width: 2000,
+      height: 1461,
+      caption: "Source: Microsoft Clarity click heatmap, desktop, December 2026",
+    },
+  },
+  lessons: {
+    caption: "05  ·  What I learned",
+    title: "Takeaways from the pricing page.",
+    items: [
+      {
+        title: "Show what people actually pay.",
+        text: "A per-month price looks cheaper, but it makes learners do the math. The real total, with the saving next to it, is easier to trust.",
+      },
+      {
+        title: "Proof belongs before the ask.",
+        text: "Ratings, real instructors and payment methods answer “can I trust this?” before learners reach the Buy button.",
+      },
+      {
+        title: "The first screen carries the page.",
+        text: "The heatmap showed that the decision happens up top, so the most important things have to be there.",
+      },
+    ],
+  },
+};
+
 const steady: CaseStudy = {
   eyebrow: "Case study  ·  Fintech  ·  iOS app  ·  Self-initiated concept",
   title: "Steady: a steady salary from uneven freelance income",
@@ -541,7 +692,7 @@ const steady: CaseStudy = {
 };
 
 /** Projects with their own written case study. Others show the OneIELTS template for now. */
-export const caseStudies: Record<string, CaseStudy> = { oneielts, onepte, steady };
+export const caseStudies: Record<string, CaseStudy> = { oneielts, onepte, steady, "oneielts-pricing": oneieltsPricing };
 
 export function getCaseStudy(slug: string): { study: CaseStudy; own: boolean } {
   const own = slug in caseStudies;

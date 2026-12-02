@@ -222,17 +222,20 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </div>
           ))}
         </div>
+        {c.decisions.figures?.map((f) => <CaseFigure key={f.src} {...f} />)}
 
         <Chapter title={c.results.title}>
           <p>{c.results.intro}</p>
-          <dl className="grid gap-4 sm:grid-cols-3">
-            {c.results.stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-1 rounded-2xl bg-panel p-5">
-                <dt className="order-2 text-[14px] leading-5">{s.label}</dt>
-                <dd className="order-1 text-[32px] leading-tight text-text-primary">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {c.results.stats.length > 0 && (
+            <dl className="grid gap-4 sm:grid-cols-3">
+              {c.results.stats.map((s) => (
+                <div key={s.label} className="flex flex-col gap-1 rounded-2xl bg-panel p-5">
+                  <dt className="order-2 text-[14px] leading-5">{s.label}</dt>
+                  <dd className="order-1 text-[32px] leading-tight text-text-primary">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {c.results.note && (
             <Card>
               <p className="text-[15px] font-semibold text-text-primary">{c.results.note.title}</p>

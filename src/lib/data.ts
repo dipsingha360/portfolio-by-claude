@@ -52,6 +52,13 @@ export const projects: {
     categories: ["Product Design"],
   },
   {
+    slug: "oneielts-pricing",
+    title: "OneIELTS: Pricing Page Redesign",
+    tags: "Pricing & Checkout · Responsive Web · EdTech",
+    image: "/images/projects/oneielts-pricing/card.jpg",
+    categories: ["Product Design"],
+  },
+  {
     slug: "oneielts",
     title: "OneIELTS Web & Mobile Application",
     tags: "Design System · Web & Mobile App",
