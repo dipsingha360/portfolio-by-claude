@@ -98,11 +98,11 @@ export const howIWork = {
     ],
   },  example: {
     caption: "See it in action",
-    href: "/projects/oneielts",
+    href: "/projects/onepte",
     cta: "Read the case study",
-    title: "OneIELTS: one design system for web and mobile",
-    text: "How I led a team of 4 designers to turn a fast-growing IELTS prep app into one calm, consistent product.",
-    image: "/images/projects/oneielts/hero.png",
+    title: "OnePTE: a data-driven Home redesign",
+    text: "How a UX audit, analytics and user feedback turned Home into a shortcut to practice, and cut drop-off from 59% to 20%.",
+    image: "/images/projects/onepte/hero.jpg",
   },  workWithMe: {
     title: "Work with me",
     intro:

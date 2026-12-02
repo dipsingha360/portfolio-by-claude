@@ -17,11 +17,13 @@ const labels: Record<ProjectFilter, string> = {
 export function WorkGrid() {
   const [active, setActive] = useState<ProjectFilter>("All");
   const visible = active === "All" ? projects : projects.filter((p) => p.categories.includes(active));
+  // Only offer filters that match at least one project.
+  const filters = projectFilters.filter((f) => f === "All" || projects.some((p) => p.categories.includes(f)));
 
   return (
     <div className="flex flex-col gap-8">
       <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-        {projectFilters.map((f) => {
+        {filters.map((f) => {
           const selected = f === active;
           return (
             <button

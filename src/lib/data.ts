@@ -37,13 +37,17 @@ export const projectFilters = [
 ] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
 
-export const projects: {
+type Project = {
   slug: string;
   title: string;
   tags: string;
   image: string;
   categories: Exclude<ProjectFilter, "All">[];
-}[] = [
+  /** Placeholder project, kept for later but not shown anywhere on the site. */
+  hidden?: boolean;
+};
+
+const allProjects: Project[] = [
   {
     slug: "onepte",
     title: "OnePTE: Data-Driven Home Redesign",
@@ -64,6 +68,7 @@ export const projects: {
     tags: "Design System · Web & Mobile App",
     image: "/images/home/project-designora.png",
     categories: ["Design Systems", "Product Design"],
+    hidden: true,
   },
   {
     slug: "steady",
@@ -78,6 +83,7 @@ export const projects: {
     tags: "Design System · Web & Mobile App",
     image: "/images/home/project-creativox.png",
     categories: ["Design Systems", "Product Design"],
+    hidden: true,
   },
   {
     slug: "webilon",
@@ -85,6 +91,7 @@ export const projects: {
     tags: "Branding · Visual Identity",
     image: "/images/projects/webilon.png",
     categories: ["Branding"],
+    hidden: true,
   },
   {
     slug: "monerva",
@@ -92,6 +99,7 @@ export const projects: {
     tags: "Website Design · Webflow",
     image: "/images/projects/monerva.png",
     categories: ["Website Design"],
+    hidden: true,
   },
   {
     slug: "graphora",
@@ -99,8 +107,13 @@ export const projects: {
     tags: "Product Design · Web App",
     image: "/images/projects/graphora.png",
     categories: ["Product Design"],
+    hidden: true,
   },
 ];
+
+/** Projects shown on the site (Home, Work, case-study pages, sitemap). */
+export const projects = allProjects.filter((p) => !p.hidden);
+
 
 export const reviews = {
   rows: [
