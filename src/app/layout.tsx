@@ -12,9 +12,9 @@ const interTight = Inter_Tight({
   weight: ["400", "500", "600", "700"],
 });
 
-// Runs before the first paint so the saved theme and motion choice apply
+// Runs before the first paint so the saved theme applies
 // without a flash. Dark is the default.
-const preferences = `try{var d=document.documentElement;var t=localStorage.getItem("theme");d.dataset.theme=t==="light"?"light":"dark";var m=localStorage.getItem("motion");d.dataset.motion=m==="paused"?"paused":"running";}catch(e){}`;
+const preferences = `try{var d=document.documentElement;var t=localStorage.getItem("theme");d.dataset.theme=t==="light"?"light":"dark";}catch(e){}`;
 
 const description =
   "Product designer based in Bangladesh, working worldwide. I turn messy problems into simple and user friendly products.";

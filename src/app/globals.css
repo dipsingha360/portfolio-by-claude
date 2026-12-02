@@ -163,7 +163,7 @@ html {
   scroll-padding-top: 96px;
 }
 
-/* Project reel on Home: a slow loop that the navbar's pause button stops. */
+/* Project reel on Home: a slow loop (off when the visitor prefers reduced motion). */
 @keyframes reel {
   from {
     transform: translateX(0);
@@ -174,9 +174,6 @@ html {
 }
 .reel-track {
   animation: reel 60s linear infinite;
-}
-:root[data-motion="paused"] .reel-track {
-  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .reel-track {

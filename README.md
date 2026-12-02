@@ -1,4 +1,4 @@
-> **Portfolio v2 (branch `portfolio-v2`)** — the new design from the Claude design canvas "Dip Singha Portfolio" (Version 2): dark by default with a light mode switch, a floating pill navbar, and Home, Work, case study, About and Contacts pages. Content, case studies and images are the same as on the main portfolio branch. The theme and the project-reel pause button are remembered per visitor (localStorage).
+> **Portfolio v2 (branch `portfolio-v2`)** — the new design from the Claude design canvas "Dip Singha Portfolio" (Version 2): dark by default with a light mode switch, a floating pill navbar with a theme switch, and Home, Work, case study, About and Contacts pages. Content, case studies and images are the same as on the main portfolio branch. The theme choice is remembered per visitor (localStorage).
 
 # Dip Singha — Portfolio
 

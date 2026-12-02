@@ -77,7 +77,7 @@ export default function Home() {
         </Link>
       </Section>
 
-      {/* Project reel: a slow loop, paused by the navbar button or reduced motion */}
+      {/* Project reel: a slow loop, off when the visitor prefers reduced motion */}
       <div aria-hidden="true" className="overflow-hidden py-2">
         <div className="reel-track flex w-max gap-4 px-4">
           {[...reelImages, ...reelImages].map((src, i) => (
