@@ -50,13 +50,13 @@ export default function Home() {
       <PageHeader>
         <QuoteMark />
         <h1 className="max-w-[960px] text-[30px] font-normal leading-[1.22] tracking-[-0.01em] md:text-[40px] lg:text-[48px]">
-          I design learning products students rely on, from test prep apps to web platforms, and the
-          design systems that keep them consistent.
+          I design products that users rely on in daily life, and the design systems that keep them
+          consistent.
         </h1>
         <p className="max-w-[600px] text-[17px] leading-[1.6] text-text-secondary">
           I’m <strong className="font-semibold text-text-primary">{site.name}</strong>, a product
-          designer with 3 years of experience. I lead a design team of 4 at LiiLab and build design
-          systems that help us ship faster.
+          designer with 3 years of experience. I lead a product team at LiiLab and build systems that
+          help us ship faster.
         </p>
         <p className="flex items-center gap-2.5 text-[15px] font-semibold">
           <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
