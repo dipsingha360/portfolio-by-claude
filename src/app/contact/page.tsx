@@ -37,7 +37,7 @@ export default function ContactPage() {
           <div className="flex flex-col gap-1">
             <span className="text-[13px] text-text-secondary">Elsewhere</span>
             <span className="flex flex-wrap gap-x-4 gap-y-1">
-              {["LinkedIn", "Dribbble", "Behance"].map((l) => (
+              {["LinkedIn", "Behance"].map((l) => (
                 <a key={l} href={link(l)} className="underline underline-offset-4 hover:text-accent-text">
                   {l}
                 </a>

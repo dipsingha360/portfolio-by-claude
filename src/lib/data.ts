@@ -12,9 +12,8 @@ export const site = {
   ],
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/", icon: "/images/icons/instagram.svg" },
-    { label: "Dribbble", href: "https://dribbble.com/", icon: "/images/icons/dribbble.svg" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/dipsingha360", icon: "/images/icons/linkedin.svg" },
-    { label: "Behance", href: "https://www.behance.net/", icon: "/images/icons/dribbble.svg" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/dipsingha360/", icon: "/images/icons/linkedin.svg" },
+    { label: "Behance", href: "https://www.behance.net/dipsingha360", icon: "/images/icons/behance.svg" },
     { label: "Email", href: "mailto:dipsingha2@gmail.com", icon: "/images/icons/mail.svg" },
   ],
 };

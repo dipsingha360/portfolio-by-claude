@@ -22,9 +22,6 @@ export function SiteFooter() {
                 LinkedIn
               </a>
             </span>
-            <a href={profile("Dribbble")} className="w-fit underline underline-offset-4 hover:text-accent-text">
-              Dribbble
-            </a>
             <a href={profile("Behance")} className="w-fit underline underline-offset-4 hover:text-accent-text">
               Behance
             </a>
