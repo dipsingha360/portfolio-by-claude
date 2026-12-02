@@ -1,5 +1,6 @@
 // Case-study content. OneIELTS is from the Figma "Project detail (OneIELTS)"
-// frame; OnePTE is from Dip's OnePTE case study file ("Case study v2").
+// frame; OnePTE is from Dip's OnePTE case study file ("Case study v2");
+// Steady is from the Fintech file ("Steady · Case study v2").
 // Text in [square brackets] is placeholder copy in the design, kept as-is.
 
 type Figure = { src: string; alt: string; width: number; height: number; caption?: string };
@@ -22,13 +23,19 @@ export type CaseStudy = {
     figure?: Figure;
   };
   role: { caption: string; title: string; text: string; badges: string[] };
-  process: { title: string; intro: string; steps: { number: string; title: string; description: string }[] };
+  process: {
+    title: string;
+    intro: string;
+    steps: { number: string; title: string; description: string }[];
+    figure?: Figure;
+  };
   insights: {
     caption: string;
     title: string;
     text: string;
     cards: { number: string; title: string; description: string }[];
     statement?: { title: string; text: string };
+    figure?: Figure;
   };
   decisions: {
     caption: string;
@@ -361,8 +368,180 @@ const onepte: CaseStudy = {
   },
 };
 
+const steady: CaseStudy = {
+  eyebrow: "Case study  ·  Fintech  ·  iOS app  ·  Self-initiated concept",
+  title: "Steady: a steady salary from uneven freelance income",
+  lead: "Steady turns uneven US-dollar income into a fixed monthly salary for freelancers in Bangladesh. Every payment fills this month’s salary first, the rest becomes a buffer for slow months, and every payment becomes proof of income a bank can check.",
+  meta: [
+    { label: "Role", value: "Product designer, end to end" },
+    { label: "Type", value: "Self-initiated product concept" },
+    { label: "Timeline", value: "6 weeks, 2026" },
+    { label: "Platform", value: "iOS" },
+    { label: "Tools", value: "Figma, Mobbin, Claude" },
+  ],
+  hero: "/images/projects/steady/hero.jpg",
+  glance: [
+    { value: "90", label: "Screens across five flows" },
+    { value: "20", label: "Components with light and dark modes" },
+    { value: "6 weeks", label: "From research to prototype and handoff" },
+  ],
+  challenge: {
+    caption: "01  ·  The problem",
+    title: "Good months. Dry months. Same rent.",
+    paragraphs: [
+      "Freelancers in Bangladesh earn in dollars, often late and in uneven amounts. A typical freelancer can earn $2,400 one month, $350 the next and $1,600 after that, while rent, food, bills and family support cost about ৳50,000 every month.",
+      "On top of that, 3–5% of every payment is lost to exchange markups and withdrawal costs, and with no salary certificate to show a bank, loans and credit cards get rejected.",
+    ],
+    goalTitle: "The idea in one line",
+    goal: "Your income, paid like a salary. Set a salary from what you need, get paid with the salary filled first, and save the rest as a buffer counted in months.",
+    figure: {
+      src: "/images/projects/steady/problem.jpg",
+      alt: "Monthly income of $2,400, $350 and $1,600 against a fixed ৳50,000 need, with a 3x gap between months, 3–5% lost to fees and no salary certificates.",
+      width: 2000,
+      height: 1218,
+      caption: "The problem in numbers, from news, industry reports, freelancer forums and the 2026-27 budget",
+    },
+  },
+  role: {
+    caption: "02  ·  My role",
+    title: "Product designer, end to end, from research to handoff.",
+    text: "Steady is a self-initiated concept. I ran the research, mapped the information architecture and flows, wrote the copy, built the design system and designed every screen, then prepared a prototype and handoff files.",
+    badges: [
+      "Desk research",
+      "App teardown",
+      "Interviews (simulated)",
+      "Affinity mapping",
+      "Information architecture",
+      "UX writing",
+      "Design system",
+      "Prototyping",
+      "Handoff",
+    ],
+  },
+  process: {
+    title: "How I approached it",
+    intro: "I started with the money, not with the app. Desk research and app screens are real. Interviews are simulated to show the method and are marked that way.",
+    steps: [
+      { number: "01", title: "Desk research", description: "7 findings from news, reports and freelancer threads, Sep to Nov 2026." },
+      { number: "02", title: "App teardown", description: "20 screens from Monzo, Starling, Revolut, Wise and more on Mobbin." },
+      { number: "03", title: "Interviews", description: "4 simulated interviews, 30 minutes each, on income, fees and proof." },
+      { number: "04", title: "Define", description: "23 notes grouped into themes, then 6 insights and four design goals." },
+      { number: "05", title: "Design", description: "Grey-box wireframes with real copy, a design system, then 90 screens." },
+    ],
+    figure: {
+      src: "/images/projects/steady/wireframes.jpg",
+      alt: "Five wireframes: phone number, monthly need, payment detail, lean mode options and income statement preview.",
+      width: 2000,
+      height: 1451,
+      caption: "Grey boxes first. I wrote real copy and real numbers in the wireframes, most problems showed up in the words, not the layout.",
+    },
+  },
+  insights: {
+    caption: "03  ·  Key insights",
+    title: "Apps move money. None of them plan it.",
+    text: "I grouped every quote and observation until themes appeared, then turned each insight into an opportunity. Comparing the apps freelancers already use showed that each one solves a piece, but none turns a payment into a salary.",
+    cards: [
+      {
+        number: "Insight 1",
+        title: "People plan payment to payment",
+        description: "Not month to month. A big month feels like a bonus. Opportunity: pay them a fixed salary on a set day.",
+      },
+      {
+        number: "Insight 2",
+        title: "Slow months are survived by borrowing",
+        description: "Savings run out after two dry months. Opportunity: keep a buffer, shown in months, and warn early.",
+      },
+      {
+        number: "Insight 3",
+        title: "Fees are felt, not seen",
+        description: "3 of 4 people couldn’t name their exchange rate. Opportunity: show the fee and rate before the final amount.",
+      },
+      {
+        number: "Insight 4",
+        title: "Proof of income is missing",
+        description: "Banks ask for a salary certificate freelancers don’t have, and trust depends on a real bank behind the app.",
+      },
+    ],
+    statement: {
+      title: "How might we",
+      text: "How might we turn uneven dollar payments into a steady taka salary, without hiding fees or locking people in?",
+    },
+    figure: {
+      src: "/images/projects/steady/affinity.jpg",
+      alt: "Affinity map with four clusters, income swings, slow months, fees, trust and proof, and three key insights turned into opportunities.",
+      width: 2000,
+      height: 1185,
+      caption: "23 notes, 4 clusters, 6 insights",
+    },
+  },
+  decisions: {
+    caption: "04  ·  The solution",
+    items: [
+      {
+        number: "Decision 1",
+        title: "One question on Home: what can I spend?",
+        text: "Home answers the question people asked most. One big “safe to spend” number with about ৳1,620 a day under it, a salary card that shows when this month’s salary was paid, and the buffer shown as “covers 2.1 months of salary”, which reads clearer than a taka total. Everything else is one tap away.",
+        image: "/images/projects/steady/decision-1.jpg",
+        alt: "Steady Home screen with notes on safe to spend, salary card, buffer in months, recent activity, notifications and four tabs.",
+      },
+      {
+        number: "Decision 2",
+        title: "No surprises. The fee shows up before the final amount.",
+        text: "Fees were the top complaint in research. When a payment arrives, Steady shows the expected taka while it’s on the way, then the fee and exchange rate before the amount you got, and finally where it went: salary first, the rest to the buffer.",
+        image: "/images/projects/steady/decision-2.jpg",
+        alt: "Four payment screens: in-app banner, payment on the way, payment detail with fee and rate, and payment summary.",
+      },
+      {
+        number: "Decision 3",
+        title: "Trust before money. Tell people why, then ask.",
+        text: "Before asking for a national ID, Steady explains who holds the money and why it needs the ID. Scanning uses live framing for the front and back, and every error screen has a next step. Once verified, people move straight into salary setup.",
+        image: "/images/projects/steady/decision-3.jpg",
+        alt: "Sign-up screens: why we need your NID, scan NID and verified.",
+      },
+    ],
+  },
+  results: {
+    title: "The outcome",
+    intro: "Five flows built around one loop: get paid, fill the salary, save the rest. Sign up and verify, set up salary, a payment arrives, a slow month with lean mode, and a shareable income statement a bank can check.",
+    stats: [
+      { value: "90", label: "Screens, where every state has a way forward" },
+      { value: "5", label: "Flows, from sign-up to income proof" },
+      { value: "4", label: "Tabs, each answering one question" },
+    ],
+    figure: {
+      src: "/images/projects/steady/all-screens.jpg",
+      alt: "A grid of Steady screens across sign-up, salary setup, Home, payments, buffer, lean mode, profile, income statement and notifications.",
+      width: 2000,
+      height: 1894,
+      caption: "A sample from the five flows, the notification states and the detail pages",
+    },
+    note: {
+      title: "A note on the data",
+      text: "Steady is a self-initiated concept. Desk research and app screens are real. Interviews and the persona are simulated to show the method, and will be replaced with real sessions before the product is built.",
+    },
+  },
+  lessons: {
+    caption: "05  ·  What I learned",
+    title: "Takeaways from designing Steady.",
+    items: [
+      {
+        title: "Start with the money, not the app.",
+        text: "Understanding how freelancers actually get paid, and what they lose on the way, shaped every screen more than any UI pattern.",
+      },
+      {
+        title: "Words before colour.",
+        text: "Writing real copy and real numbers in grey wireframes showed most of the problems early, like “covers 2.1 months” beating a taka total.",
+      },
+      {
+        title: "Honest beats clever.",
+        text: "Showing the fee and rate before the final amount, and never lowering a salary without asking, builds the trust a money app needs.",
+      },
+    ],
+  },
+};
+
 /** Projects with their own written case study. Others show the OneIELTS template for now. */
-export const caseStudies: Record<string, CaseStudy> = { oneielts, onepte };
+export const caseStudies: Record<string, CaseStudy> = { oneielts, onepte, steady };
 
 export function getCaseStudy(slug: string): { study: CaseStudy; own: boolean } {
   const own = slug in caseStudies;

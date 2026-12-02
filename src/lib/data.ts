@@ -59,6 +59,13 @@ export const projects: {
     categories: ["Design Systems", "Product Design"],
   },
   {
+    slug: "steady",
+    title: "Steady: A Steady Salary for Freelancers",
+    tags: "Fintech · iOS App · 90 Screens",
+    image: "/images/projects/steady/card.jpg",
+    categories: ["Product Design"],
+  },
+  {
     slug: "calldoc",
     title: "CallDoc Web & Mobile Application",
     tags: "Design System · Web & Mobile App",

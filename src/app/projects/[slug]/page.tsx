@@ -180,6 +180,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             ))}
           </ol>
         </Chapter>
+        {c.process.figure && <CaseFigure {...c.process.figure} />}
 
         <Chapter caption={c.insights.caption} title={c.insights.title}>
           <p>{c.insights.text}</p>
@@ -199,6 +200,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </Card>
           )}
         </Chapter>
+        {c.insights.figure && <CaseFigure {...c.insights.figure} />}
 
         <Chapter caption={c.decisions.caption} title="The solution">
           <p>The changes that mattered most, and why.</p>
