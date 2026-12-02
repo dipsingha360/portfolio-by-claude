@@ -129,9 +129,9 @@ export default function Home() {
         </>
       )}
 
-      {/* Resume */}
+      {/* Work experiences */}
       <Section className="flex flex-col gap-2 py-16">
-        <h2 className="text-[28px] font-normal">Resume</h2>
+        <h2 className="text-[28px] font-normal">Work experiences</h2>
         <p className="mb-6 text-[14px] text-text-secondary">
           3 years in product design, after starting out in graphic design.
         </p>
