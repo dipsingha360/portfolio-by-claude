@@ -114,7 +114,17 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </div>
           ))}
         </dl>
-        {c.fullCaseStudyUrl ? (
+        {c.liveUrl ? (
+          <a
+            href={c.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View live website (opens in a new tab)"
+            className={pillButton}
+          >
+            View live website &nbsp;↗
+          </a>
+        ) : c.fullCaseStudyUrl ? (
           <a
             href={c.fullCaseStudyUrl}
             target="_blank"

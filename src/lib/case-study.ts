@@ -14,6 +14,8 @@ export type CaseStudy = {
   hero: string;
   /** Full case study hosted elsewhere (e.g. Behance). The hero button opens it in a new tab. */
   fullCaseStudyUrl?: string;
+  /** Live product page. The hero button opens it in a new tab. */
+  liveUrl?: string;
   glance: { value: string; label: string }[];
   challenge: {
     caption: string;
@@ -383,6 +385,7 @@ const oneieltsPricing: CaseStudy = {
     { label: "Tool", value: "Figma" },
   ],
   hero: "/images/projects/oneielts-pricing/hero.jpg",
+  liveUrl: "https://oneielts.com/pricing",
   glance: [
     { value: "4", label: "Key changes to the pricing page" },
     { value: "3", label: "Plans, each with its own feature list" },
