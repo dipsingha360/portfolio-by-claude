@@ -17,8 +17,8 @@ export const about = {
   },
   facts: [
     { value: "3+", label: "Years designing digital products" },
-    { value: "400k+", label: "Users on products I’ve designed" },
-    { value: "2", label: "Platforms I design for: web and mobile" },
+    { value: "600k+", label: "Real users across the products I’ve designed" },
+    { value: "Web & mobile", label: "Designing for both platforms" },
   ],
   story: {
     caption: "01  ·  My story",
