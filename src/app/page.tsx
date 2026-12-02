@@ -43,6 +43,9 @@ const companies = ["LiiLab", "Aditio", "OnePTE", "OneIELTS", "CallDoc"];
 // hidden until it is rebuilt.
 const showHighlights = false;
 
+// Feedback uses placeholder reviews, so it is hidden until real ones arrive.
+const showFeedback = false;
+
 export default function Home() {
   const featured = projects.filter((p) => projectResults[p.slug]).slice(0, 2);
   const experience = about.journey.rows.filter((r) => !r.title.startsWith("BSc"));
@@ -220,7 +223,8 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Feedback */}
+      {/* Feedback: hidden until there are real client reviews. Set showFeedback to true to bring it back. */}
+      {showFeedback && (
       <Section className="flex flex-col gap-2 pb-24">
         <h2 className="text-[28px] font-normal">Feedback</h2>
         <p className="mb-8 text-[14px] text-text-secondary">What clients and teammates say about working with me.</p>
@@ -241,6 +245,7 @@ export default function Home() {
           ))}
         </div>
       </Section>
+      )}
     </>
   );
 }
