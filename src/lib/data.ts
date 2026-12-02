@@ -11,9 +11,8 @@ export const site = {
     { label: "Blog", href: "/blog" },
   ],
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/", icon: "/images/icons/instagram.svg" },
-    { label: "Dribbble", href: "https://dribbble.com/", icon: "/images/icons/dribbble.svg" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "/images/icons/linkedin.svg" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/dipsingha360/", icon: "/images/icons/linkedin.svg" },
+    { label: "Behance", href: "https://www.behance.net/dipsingha360", icon: "/images/icons/behance.svg" },
     { label: "Email", href: "mailto:dipsingha2@gmail.com", icon: "/images/icons/mail.svg" },
   ],
 };
@@ -36,13 +35,17 @@ export const projectFilters = [
 ] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
 
-export const projects: {
+type Project = {
   slug: string;
   title: string;
   tags: string;
   image: string;
   categories: Exclude<ProjectFilter, "All">[];
-}[] = [
+  /** Placeholder project, kept for later but not shown anywhere on the site. */
+  hidden?: boolean;
+};
+
+const allProjects: Project[] = [
   {
     slug: "onepte",
     title: "OnePTE: Data-Driven Home Redesign",
@@ -51,11 +54,26 @@ export const projects: {
     categories: ["Product Design"],
   },
   {
+    slug: "oneielts-pricing",
+    title: "OneIELTS: Pricing Page Redesign",
+    tags: "Pricing & Checkout · Responsive Web · EdTech",
+    image: "/images/projects/oneielts-pricing/card.jpg",
+    categories: ["Product Design"],
+  },
+  {
     slug: "oneielts",
     title: "OneIELTS Web & Mobile Application",
     tags: "Design System · Web & Mobile App",
     image: "/images/home/project-designora.png",
     categories: ["Design Systems", "Product Design"],
+    hidden: true,
+  },
+  {
+    slug: "steady",
+    title: "Steady: A Steady Salary for Freelancers",
+    tags: "Fintech · iOS App · 90 Screens",
+    image: "/images/projects/steady/card.jpg",
+    categories: ["Product Design"],
   },
   {
     slug: "calldoc",
@@ -63,6 +81,7 @@ export const projects: {
     tags: "Design System · Web & Mobile App",
     image: "/images/home/project-creativox.png",
     categories: ["Design Systems", "Product Design"],
+    hidden: true,
   },
   {
     slug: "webilon",
@@ -70,6 +89,7 @@ export const projects: {
     tags: "Branding · Visual Identity",
     image: "/images/projects/webilon.png",
     categories: ["Branding"],
+    hidden: true,
   },
   {
     slug: "monerva",
@@ -77,6 +97,7 @@ export const projects: {
     tags: "Website Design · Webflow",
     image: "/images/projects/monerva.png",
     categories: ["Website Design"],
+    hidden: true,
   },
   {
     slug: "graphora",
@@ -84,8 +105,13 @@ export const projects: {
     tags: "Product Design · Web App",
     image: "/images/projects/graphora.png",
     categories: ["Product Design"],
+    hidden: true,
   },
 ];
+
+/** Projects shown on the site (Home, Work, case-study pages, sitemap). */
+export const projects = allProjects.filter((p) => !p.hidden);
+
 
 export const reviews = {
   rows: [

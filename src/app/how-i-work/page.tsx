@@ -28,8 +28,8 @@ export default function HowIWorkPage() {
             <p className="text-lead">{d.hero.lead}</p>
           </div>
           <div className="flex flex-col gap-3 md:w-[296px] md:shrink-0">
-            <Button href="/projects/oneielts" className="w-full">
-              Read the OneIELTS case study
+            <Button href="/projects/onepte" className="w-full">
+              Read the OnePTE case study
             </Button>
             <ResumeButton variant="secondary" className="w-full" />
           </div>

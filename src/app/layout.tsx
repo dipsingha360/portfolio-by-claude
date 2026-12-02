@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/v2/SiteFooter";
+import { SiteNav } from "@/components/v2/SiteNav";
 import { ContactProvider } from "@/components/ContactModal";
+import { Reveal } from "@/components/v2/Reveal";
+import { site } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site-url";
 
-const inter = Inter({
-  variable: "--font-inter",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
+
+// Runs before the first paint so the saved theme applies
+// without a flash. Dark is the default.
+const preferences = `try{var d=document.documentElement;var t=localStorage.getItem("theme");d.dataset.theme=t==="light"?"light":"dark";}catch(e){}`;
 
 const description =
   "Product designer based in Bangladesh, working worldwide. I turn messy problems into simple and user friendly products.";
@@ -34,9 +41,49 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Tells search engines who the site belongs to.
+function structuredData() {
+  const url = getSiteUrl().toString();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${url}#person`,
+        name: site.name,
+        jobTitle: "Lead Product Designer",
+        worksFor: { "@type": "Organization", name: "LiiLab" },
+        url,
+        sameAs: site.socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${url}#website`,
+        name: site.name,
+        url,
+        publisher: { "@id": `${url}#person` },
+      },
+    ],
+  };
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${interTight.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preferences }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c"),
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -45,12 +92,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ContactProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          <SiteNav />
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
         </ContactProvider>
+        <Reveal />
       </body>
     </html>
   );

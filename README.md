@@ -1,3 +1,5 @@
+> **Portfolio v2 (branch `portfolio-v2`)** — the new design from the Claude design canvas "Dip Singha Portfolio" (Version 2): dark by default with a light mode switch, a floating pill navbar with a theme switch, and Home, Work, case study, About and Contacts pages. Content, case studies and images are the same as on the main portfolio branch. The theme choice is remembered per visitor (localStorage).
+
 # Dip Singha — Portfolio
 
 A Next.js (App Router, TypeScript, Tailwind) portfolio built from the Figma file "Portfolio Design". Page links follow the Figma prototype; see [`docs/prototype-map.md`](docs/prototype-map.md).

@@ -150,6 +150,14 @@ export async function sendContact(formData: FormData): Promise<ContactResult> {
     return { ok: false, fieldErrors };
   }
 
+  // Optional context from the Contact page (topic chips, company field).
+  const extra = (key: string) => String(formData.get(key) ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
+  const context = [
+    extra("topic") && `Topic: ${extra("topic")}`,
+    extra("company") && `Company: ${extra("company")}`,
+  ].filter(Boolean);
+  if (context.length) parsed.data.message = `${context.join("\n")}\n\n${parsed.data.message}`.slice(0, 4000);
+
   const h = await headers();
   const ip = (h.get("x-forwarded-for") ?? h.get("x-real-ip") ?? "unknown").split(",")[0].trim();
   if (rateLimited(ip)) {

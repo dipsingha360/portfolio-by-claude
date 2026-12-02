@@ -1,105 +1,147 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ResumeButton } from "@/components/ResumeButton";
-import { Badge, Band, ProcessRow, ProcessStep, StatCard, TwoColumn } from "@/components/CaseStudy";
-import { ContactButton } from "@/components/ContactButton";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ArrowRight, PageHeader, Section, pillButton } from "@/components/v2/PageHeader";
 import { about as a } from "@/lib/about";
+import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About",
   description: a.hero.lead,
 };
 
+/** Design: a section with its heading on the left and content on the right. */
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-6 border-t border-line pt-10 md:flex-row md:gap-12">
+      <h2 className="text-[28px] font-normal leading-tight md:w-[280px] md:shrink-0 md:text-[32px]">{title}</h2>
+      <div className="flex min-w-0 flex-1 flex-col gap-5">{children}</div>
+    </section>
+  );
+}
+
+// Design (canvas "About"): statement, photo and story, experience, tools,
+// skills, how I work, then a call to action.
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="mx-auto w-full max-w-[1176px] px-6 py-12 md:py-16 xl:px-0">
-        <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-16">
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
-            <p className="text-caption text-text-secondary">{a.hero.eyebrow}</p>
-            <h1 className="text-display">{a.hero.title}</h1>
-            <p className="text-lead">{a.hero.lead}</p>
-            <p className="text-body text-text-secondary">{a.hero.text}</p>
-            <div className="flex flex-wrap gap-3">
-              <ResumeButton />
-              <ContactButton variant="secondary">Let’s talk</ContactButton>
-            </div>
-          </div>
-          <div className="relative aspect-[520/560] w-full max-w-[520px] shrink-0 overflow-hidden lg:h-[560px] lg:w-[520px]">
+      <PageHeader className="gap-10">
+        <h1 className="text-[34px] font-normal leading-[1.15] tracking-[-0.01em] md:text-[48px] lg:text-[56px]">
+          Product designer.
+          <br />
+          Design team lead. Systems builder.
+        </h1>
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
+          <div className="relative aspect-square w-full max-w-[320px] shrink-0 overflow-hidden rounded-2xl bg-raised">
             <Image
               src={a.hero.image}
               alt="Portrait of Dip Singha"
               fill
               priority
-              sizes="(min-width: 1024px) 520px, 100vw"
+              sizes="320px"
               className="object-cover"
             />
           </div>
-        </div>
-      </section>
-
-      {/* Quick facts */}
-      <Band tone="surface" compact>
-        <div className="flex flex-col gap-6 md:flex-row">
-          {a.facts.map((f) => (
-            <StatCard key={f.label} {...f} />
-          ))}
-        </div>
-      </Band>
-
-      {/* 01 My story */}
-      <Band>
-        <TwoColumn caption={a.story.caption} title={a.story.title}>
-          {a.story.paragraphs.map((p) => (
-            <p key={p} className="text-body text-text-secondary">
-              {p}
-            </p>
-          ))}
-        </TwoColumn>
-      </Band>
-
-      {/* My journey */}
-      <Band tone="surface" className="flex flex-col gap-6">
-        <SectionHeading wide title={a.journey.title} intro={a.journey.intro} />
-        <div className="h-6" aria-hidden />
-        {a.journey.rows.map((r) => (
-          <ProcessRow key={r.title} {...r} label="Focus" />
-        ))}
-      </Band>
-
-      {/* What I'm good at */}
-      <Band className="flex flex-col gap-12">
-        <SectionHeading wide title={a.skills.title} intro={a.skills.intro} />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {a.skills.cards.map((c) => (
-            <ProcessStep key={c.number} {...c} />
-          ))}
-        </div>
-      </Band>
-
-      {/* 02 Tools */}
-      <Band tone="surface" compact>
-        <TwoColumn caption={a.tools.caption} title={a.tools.title}>
-          <p className="text-body text-text-secondary">{a.tools.text}</p>
-          <div className="flex flex-wrap gap-2">
-            {a.tools.chips.map((c) => (
-              <Badge key={c}>{c}</Badge>
+          <div className="flex flex-1 flex-col gap-5 text-[17px] leading-[1.65] text-text-secondary">
+            <p className="text-[20px] leading-[1.5] text-text-primary">{a.hero.lead}</p>
+            {a.story.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
             ))}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <ResumeButton variant="secondary" />
+            </div>
           </div>
-        </TwoColumn>
-      </Band>
-
-      {/* How I like to work */}
-      <Band className="flex flex-col gap-12">
-        <SectionHeading wide title={a.habits.title} intro={a.habits.intro} />
-        <div className="grid gap-6 md:grid-cols-3">
-          {a.habits.cards.map((c) => (
-            <ProcessStep key={c.number} {...c} />
-          ))}
         </div>
-      </Band>
+      </PageHeader>
+
+      <Section className="flex flex-col gap-14 py-16 md:py-20">
+        <dl className="grid gap-4 sm:grid-cols-3">
+          {a.facts.map((f) => (
+            <div key={f.label} className="flex flex-col gap-1 rounded-2xl bg-panel p-6">
+              <dt className="order-2 text-[14px] leading-5 text-text-secondary">{f.label}</dt>
+              <dd className="order-1 text-[40px] leading-tight">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <Row title="Experience">
+          <ol className="flex flex-col">
+            {a.journey.rows.map((r) => (
+              <li key={`${r.title}-${r.number}`} className="flex flex-col gap-2 border-b border-line py-6 first:pt-0">
+                <p className="text-[14px] text-text-secondary">
+                  {r.number} · {r.duration}
+                </p>
+                <h3 className="text-[24px] font-normal leading-tight">{r.title}</h3>
+                <p className="text-[16px] leading-[1.6] text-text-secondary">{r.description}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-[14px] text-text-secondary">
+            There’s more on{" "}
+            <a
+              href={site.socials.find((s) => s.label === "LinkedIn")?.href}
+              className="text-text-primary underline underline-offset-4 hover:text-accent-text"
+            >
+              LinkedIn
+            </a>
+            .
+          </p>
+        </Row>
+
+        <Row title="Current main tools">
+          <ul className="flex flex-wrap gap-2">
+            {a.tools.items.map((t) => (
+              <li
+                key={t.name}
+                className="flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-panel py-2 pl-3 pr-4 text-[15px] leading-5"
+              >
+                {t.icon && (
+                  <Image src={t.icon} alt="" width={20} height={20} className="size-5 object-contain" unoptimized />
+                )}
+                {t.name}
+              </li>
+            ))}
+          </ul>
+          <p className="text-[15px] text-text-secondary">{a.tools.text}</p>
+        </Row>
+
+        <Row title="Skills">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {a.skills.cards.map((s) => (
+              <li key={s.title} className="flex flex-col gap-1 rounded-2xl bg-panel p-5">
+                <span className="text-[18px] leading-snug">{s.title}</span>
+                <span className="text-[15px] leading-6 text-text-secondary">{s.description}</span>
+              </li>
+            ))}
+          </ul>
+        </Row>
+
+        <Row title={a.habits.title}>
+          <ol className="flex flex-col gap-5">
+            {a.habits.cards.map((h) => (
+              <li key={h.title} className="flex flex-col gap-1">
+                <span className="text-[18px] leading-snug">
+                  {h.number} · {h.title}
+                </span>
+                <span className="text-[16px] leading-[1.6] text-text-secondary">{h.description}</span>
+              </li>
+            ))}
+          </ol>
+          <Link href="/how-i-work" className="w-fit text-[15px] font-medium underline underline-offset-4 hover:text-accent-text">
+            See my full process
+          </Link>
+        </Row>
+      </Section>
+
+      <Section className="flex flex-col items-center gap-6 pb-20 text-center">
+        <p className="max-w-[760px] text-[26px] leading-[1.3] md:text-[36px]">
+          Hiring a product designer? <span className="text-accent-text">Let’s talk.</span>
+        </p>
+        <Link href="/contact" className={pillButton}>
+          Drop me a message <ArrowRight />
+        </Link>
+      </Section>
     </>
   );
 }
