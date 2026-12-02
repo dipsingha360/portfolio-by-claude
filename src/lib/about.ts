@@ -122,7 +122,13 @@ export const about = {
     caption: "02  ·  Tools",
     title: "What I work with every day.",
     text: "These are the tools I use most. I pick up new ones quickly when a team needs it.",
-    chips: ["Figma", "FigJam", "HTML", "CSS", "React", "[Add more]"],
+    // Brand icons: SVG Logos by Gil Barbara (CC0). FigJam has no icon yet.
+    items: [
+      { name: "Claude", icon: "/images/tools/claude.svg" },
+      { name: "Figma", icon: "/images/tools/figma.svg" },
+      { name: "FigJam" },
+      { name: "Adobe Suite", icon: "/images/tools/adobe.svg" },
+    ] as { name: string; icon?: string }[],
   },
   habits: {
     title: "How I like to work",

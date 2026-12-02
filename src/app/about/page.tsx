@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ResumeButton } from "@/components/ResumeButton";
-import { ArrowRight, PageHeader, Pill, Section, pillButton } from "@/components/v2/PageHeader";
+import { ArrowRight, PageHeader, Section, pillButton } from "@/components/v2/PageHeader";
 import { about as a } from "@/lib/about";
 import { site } from "@/lib/data";
 
@@ -24,8 +24,6 @@ function Row({ title, children }: { title: string; children: React.ReactNode }) 
 // Design (canvas "About"): statement, photo and story, experience, tools,
 // skills, how I work, then a call to action.
 export default function AboutPage() {
-  const tools = a.tools.chips.filter((t) => !t.startsWith("["));
-
   return (
     <>
       <PageHeader className="gap-10">
@@ -92,11 +90,19 @@ export default function AboutPage() {
         </Row>
 
         <Row title="Current main tools">
-          <div className="flex flex-wrap gap-2">
-            {tools.map((t) => (
-              <Pill key={t}>{t}</Pill>
+          <ul className="flex flex-wrap gap-2">
+            {a.tools.items.map((t) => (
+              <li
+                key={t.name}
+                className="flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-panel py-2 pl-3 pr-4 text-[15px] leading-5"
+              >
+                {t.icon && (
+                  <Image src={t.icon} alt="" width={20} height={20} className="size-5 object-contain" unoptimized />
+                )}
+                {t.name}
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="text-[15px] text-text-secondary">{a.tools.text}</p>
         </Row>
 
