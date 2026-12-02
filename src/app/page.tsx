@@ -10,7 +10,7 @@ import { projectResults, reelImages } from "@/lib/work";
 
 export const metadata: Metadata = {
   description:
-    "Dip Singha is a product designer based in Bangladesh, working worldwide. 3 years in product design, a background in graphic design, leading a team of 4 designers.",
+    "Dip Singha is a product designer based in Bangladesh, working worldwide. 3 years in product design, a background in graphic design, leading a product design team.",
 };
 
 const designSkills = [
