@@ -39,6 +39,10 @@ const companies = ["LiiLab", "Aditio", "OnePTE", "OneIELTS", "CallDoc"];
 
 // Design (canvas "Home, Version 2"): statement header, selected work, project
 // reel, specialization line, resume, about, skills, feedback, then the footer.
+// The highlights block (reel, specialization, companies, at a glance) is
+// hidden until it is rebuilt.
+const showHighlights = false;
+
 export default function Home() {
   const featured = projects.filter((p) => projectResults[p.slug]).slice(0, 2);
   const experience = about.journey.rows.filter((r) => !r.title.startsWith("BSc"));
@@ -77,6 +81,10 @@ export default function Home() {
         </Link>
       </Section>
 
+      {/* Hidden for now (to be rebuilt): project reel, specialization line,
+          companies and "At a glance". Set showHighlights to true to bring it back. */}
+      {showHighlights && (
+        <>
       {/* Project reel: a slow loop, off when the visitor prefers reduced motion */}
       <div aria-hidden="true" className="overflow-hidden py-2">
         <div className="reel-track flex w-max gap-4 px-4">
@@ -118,6 +126,8 @@ export default function Home() {
           ))}
         </dl>
       </Section>
+        </>
+      )}
 
       {/* Resume */}
       <Section className="flex flex-col gap-2 py-16">
