@@ -58,6 +58,10 @@ export function QuoteMark({ size = 34 }: { size?: number }) {
 export const pillButton =
   "inline-flex min-h-12 w-fit items-center gap-2.5 rounded-full bg-action-primary px-[22px] py-3.5 text-[15px] font-medium leading-5 text-text-inverse transition-opacity hover:opacity-85";
 
+/** Outlined pill button, same size as pillButton, for a second action beside it. */
+export const pillButtonSecondary =
+  "inline-flex min-h-12 w-fit items-center gap-2.5 rounded-full border border-border-control px-[22px] py-3.5 text-[15px] font-medium leading-5 text-text-primary transition-colors hover:bg-raised";
+
 export function ArrowRight() {
   return (
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

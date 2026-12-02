@@ -16,6 +16,8 @@ export type CaseStudy = {
   fullCaseStudyUrl?: string;
   /** Live product page. The hero button opens it in a new tab. */
   liveUrl?: string;
+  /** Text for the live link button. Defaults to "View live website". */
+  liveLabel?: string;
   glance: { value: string; label: string }[];
   challenge: {
     caption: string;
@@ -224,6 +226,8 @@ const onepte: CaseStudy = {
   ],
   hero: "/images/projects/onepte/hero.jpg",
   fullCaseStudyUrl: "https://www.behance.net/gallery/259036857/A-Real-EdTech-Redesign-Case-Study-OnePTE",
+  liveUrl: "https://play.google.com/store/apps/details?id=com.one.pte_exam_practice&hl=en",
+  liveLabel: "Live app",
   glance: [
     { value: "400k+", label: "Real users on the OnePTE app" },
     { value: "59% → 20%", label: "Drop-off from Home to practice" },

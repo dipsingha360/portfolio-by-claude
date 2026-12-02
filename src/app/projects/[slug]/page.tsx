@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowRight, PageHeader, Pill, Section, Tag, pillButton } from "@/components/v2/PageHeader";
+import { ArrowRight, PageHeader, Pill, Section, Tag, pillButton, pillButtonSecondary } from "@/components/v2/PageHeader";
 import { getCaseStudy } from "@/lib/case-study";
 import { primaryDetail, projects } from "@/lib/data";
 import { bandPadding, container } from "@/lib/layout";
@@ -80,6 +80,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
+  const liveLabel = c.liveLabel ?? "View live website";
   const tags = c.eyebrow
     .split("·")
     .map((t) => t.trim())
@@ -114,31 +115,36 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </div>
           ))}
         </dl>
-        {c.liveUrl ? (
-          <a
-            href={c.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View live website (opens in a new tab)"
-            className={pillButton}
-          >
-            View live website &nbsp;↗
-          </a>
-        ) : c.fullCaseStudyUrl ? (
-          <a
-            href={c.fullCaseStudyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="See full case study on Behance (opens in a new tab)"
-            className={pillButton}
-          >
-            See full case study &nbsp;↗
-          </a>
-        ) : (
-          <a href="#at-a-glance" className={pillButton}>
-            Read the case study <ArrowRight />
-          </a>
-        )}
+        <div className="flex flex-wrap gap-3">
+          {c.fullCaseStudyUrl ? (
+            <a
+              href={c.fullCaseStudyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See full case study on Behance (opens in a new tab)"
+              className={pillButton}
+            >
+              See full case study &nbsp;↗
+            </a>
+          ) : (
+            !c.liveUrl && (
+              <a href="#at-a-glance" className={pillButton}>
+                Read the case study <ArrowRight />
+              </a>
+            )
+          )}
+          {c.liveUrl && (
+            <a
+              href={c.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${liveLabel} (opens in a new tab)`}
+              className={c.fullCaseStudyUrl ? pillButtonSecondary : pillButton}
+            >
+              {liveLabel} &nbsp;↗
+            </a>
+          )}
+        </div>
       </PageHeader>
 
       <Section className="flex flex-col gap-14 py-16 md:gap-16 md:py-20">
