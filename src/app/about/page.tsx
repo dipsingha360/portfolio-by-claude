@@ -97,7 +97,14 @@ export default function AboutPage() {
                 className="flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-panel py-2 pl-3 pr-4 text-[15px] leading-5"
               >
                 {t.icon && (
-                  <Image src={t.icon} alt="" width={20} height={20} className="size-5 object-contain" unoptimized />
+                  <Image
+                    src={t.icon}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className={`size-5 object-contain ${t.invertOnDark ? "[[data-theme=dark]_&]:invert" : ""}`}
+                    unoptimized
+                  />
                 )}
                 {t.name}
               </li>
