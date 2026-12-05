@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   applicationName: "Dip Singha",
   // Each page points to its own address unless it sets something else.
   alternates: { canonical: "./" },
-  // The share image comes from src/app/opengraph-image.tsx. Pages set only a
+  // The share image is src/app/opengraph-image.png. Pages set only a
   // title and description, so this block applies everywhere.
   openGraph: {
     type: "website",
