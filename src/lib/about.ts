@@ -119,7 +119,10 @@ export const about = {
       { name: "Figma", icon: "/images/tools/figma.svg" },
       { name: "FigJam" },
       { name: "Adobe Suite", icon: "/images/tools/adobe.svg" },
-    ] as { name: string; icon?: string }[],
+      // The GitHub mark is black, so it turns white on the dark theme.
+      { name: "GitHub", icon: "/images/tools/github.svg", invertOnDark: true },
+      { name: "Storybook", icon: "/images/tools/storybook.svg" },
+    ] as { name: string; icon?: string; invertOnDark?: boolean }[],
   },
   habits: {
     title: "How I like to work",
